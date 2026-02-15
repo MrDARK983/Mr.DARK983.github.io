@@ -1,0 +1,241 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.body2{
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1b2a4a, #0b1522 60%, #05070d);
+    padding-bottom: 360px;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content{
+    background-color: black;
+    min-height: 80px;
+}
+
+.menu{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo{
+    font-size: 25px;
+    color: gold;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu .navbar ul{
+    list-style: none;
+    display: flex;
+}
+
+.menu .navbar ul li a{
+    font-size: 18px;
+    padding: 15px 20px;
+    color: white;
+    display: block;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.menu .navbar ul li a:hover{
+    color: goldenrod;
+}
+
+#menu{
+    display: none;
+}
+
+.menu-icon{
+    width: 25px;
+}
+
+.menu label{
+    cursor: pointer;
+    display: none;
+}
+
+@media(max-width:991px){
+
+    .menu{
+        padding: 20px;
+    }
+
+    .menu label{
+        display: block;
+    }
+
+    .menu .navbar{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgb(3, 3, 246);
+        display: none;
+    }
+
+    .menu .navbar ul{
+        flex-direction: column;
+    }
+
+    #menu:checked ~ .navbar{
+        display: block;
+    }
+}
+
+.titulo{
+    text-align: center;
+    color: #ffd6e0;
+    font-size: 28px;
+    margin-top: 35px;
+    padding: 0 20px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.mensaje{
+    max-width: 700px;
+    margin: 18px auto 0 auto;
+    text-align: center;
+    color: #ffe9f0;
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecer 1.4s ease-out forwards;
+    text-shadow: 0 0 12px rgba(255,120,160,0.25);
+}
+
+@keyframes aparecer{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.frase-suave{
+    text-align: center;
+    margin-top: 25px;
+    font-size: 16px;
+    color: #f3dbe3;
+    font-family: Georgia, serif;
+    letter-spacing: .5px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+    animation-delay: .5s;
+}
+
+.frase-destacada{
+    text-align: center;
+    max-width: 800px;
+    margin: 140px auto 0 auto;
+    padding: 0 20px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #7a0019;
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+    text-shadow: 0 0 20px rgba(122,0,25,.35);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.6s ease forwards;
+    animation-delay: 1.1s;
+    transition: .3s;
+}
+
+.frase-destacada:hover{
+    text-shadow: 0 0 30px rgba(180,30,60,.55);
+    transform: scale(1.03);
+}
+
+@keyframes fadeUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart{
+    height: 220px;
+    width: 220px;
+    background-color: #f20044;
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    box-shadow: 0 0 60px #f20044;
+    animation: latido 0.9s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+    content: "";
+    position: absolute;
+    height: 220px;
+    width: 220px;
+    background-color: #f20044;
+    border-radius: 50%;
+}
+
+.heart::before{
+    top: -110px;
+    left: 0;
+}
+
+.heart::after{
+    left: 110px;
+    top: 0;
+}
+
+@keyframes latido{
+    0% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+    50% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.08); }
+    100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+}
+
+@media(max-width:600px){
+
+    .titulo{
+        font-size: 20px;
+        margin-top: 20px;
+    }
+
+    .heart{
+        width: 200px;
+        height: 200px;
+    }
+
+    .heart::before,
+    .heart::after{
+        width: 200px;
+        height: 200px;
+    }
+
+    .heart::before{
+        top: -100px;
+    }
+
+    .heart::after{
+        left: 100px;
+    }
+}

@@ -1,0 +1,251 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+
+body{
+     background-color: rgb(4, 4, 4);
+}
+
+
+.menu{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.content{
+    background: black;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.container-menu{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.logo{
+    font-size: 25px;
+    color: gold;
+    text-transform: uppercase;
+    font-weight: bold;
+
+}
+
+.menu .navbar ul{
+    list-style: none;
+    display: flex;
+}
+
+.menu .navbar ul li a{
+    font-size: 18px;
+    padding: 15px 20px;
+    color: white;
+    display: block;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu .navbar ul li a:hover{
+    color: gold;
+}
+
+#menu{
+    display: none;
+}
+
+.menu-icon{
+    width: 25px;
+}
+
+.menu label{
+    display: none;
+    cursor: pointer;
+}
+
+
+
+h1{
+    font-size: 3rem;
+    text-align: center;
+    margin-top: 40px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #bcd6ff,
+        #4da3ff,
+        #bcd6ff,
+        #ffffff
+    );
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    letter-spacing: 2px;
+
+    animation: azulTitulo 6s linear infinite;
+
+    text-shadow:
+        0 0 8px rgba(0,120,255,0.4),
+        0 0 16px rgba(0,120,255,0.25);
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 300;
+
+    color: #e6f0ff;
+
+    animation: brilloSuave 3s ease-in-out infinite alternate;
+}
+
+@keyframes azulTitulo{
+    0%{ background-position: 0% }
+    100%{ background-position: 300% }
+}
+
+@keyframes brilloSuave{
+    from{
+        opacity: .7;
+        text-shadow: 0 0 5px #6aa8ff;
+    }
+    to{
+        opacity: 1;
+        text-shadow: 0 0 15px #9ec5ff;
+    }
+}
+
+.container{
+    width: 40%;
+    margin: 30px auto;
+    background-color: aliceblue;
+    box-shadow: 0 0 25px #00000070;
+}
+
+section a{
+    width: 100%;
+    display: block;
+    background-color: red;
+    padding: 1rem;
+    color: white;
+    text-decoration: none;
+    border-bottom: thin solid white;
+    
+}
+
+section a:hover{
+    font-weight: 600;
+}
+
+p{
+    overflow: hidden;
+    max-height: 0;
+    transition: all .3s ease;
+}
+
+section:target p{
+    max-height: 200px;
+    padding: 1rem;
+}
+
+
+@media(max-width:991px){
+   .content{
+        min-height: 70px;
+    }
+
+    .menu{
+        padding: 20px;
+    }
+
+    .menu label{
+        display: block;
+    }
+
+    .menu .navbar{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgb(3, 3, 246);
+        display: none;
+    }
+
+    .menu .navbar ul{
+        flex-direction: column;
+    }
+
+    .menu .navbar ul li a{
+        padding: 15px;
+    }
+
+    #menu:checked ~ .navbar{
+        display: block;
+    }
+}
+
+.img-seccion{
+    width: 100%;
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+section:target .img-seccion{
+    max-height: 300px;
+    padding: 0 1rem 1rem;
+}
+
+.img-seccion1{
+    width: 100%;
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+section:target .img-seccion1{
+    max-height: 300px;
+    padding: 0 1rem 1rem;
+}
+
+.img-seccion2{
+    width: 100%;
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+section:target .img-seccion2{
+    max-height: 300px;
+    padding: 0 1rem 1rem;
+}
+
+.img-seccion3{
+    width: 100%;
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+section:target .img-seccion3{
+    max-height: 300px;
+    padding: 0 1rem 1rem;
+}
